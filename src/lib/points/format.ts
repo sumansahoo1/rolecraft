@@ -5,8 +5,8 @@ import { POINTS_LIMITS } from './constants';
  * Deterministic post-processing for generated points.
  *
  * The AI produces the content. This module enforces the mechanical rules:
- * bullet glyphs removed, first person removed, length capped, weak openers and
- * duplicate points flagged, strongest points first.
+ * bullet glyphs removed, first person removed, hard safety cap, weak openers
+ * and duplicate points flagged, strongest points first.
  */
 
 const BULLET_PREFIX = /^\s*(?:[-*•·–—]|\d+[.)])\s+/;
@@ -33,11 +33,13 @@ function capitalizeFirst(value: string): string {
 /**
  * Normalize one point for display and copy-paste.
  * Removes markdown, bullet glyphs, surrounding quotes, and a trailing period.
+ *
+ * The user's length setting is a target for the model, not a cutting blade.
+ * Trimming at an arbitrary character count leaves half-sentences on a resume,
+ * so text is only shortened at the hard safety cap and only at a clause
+ * boundary.
  */
-export function cleanPointText(
-  input: string,
-  maxLength: number = POINTS_LIMITS.defaultPointChars
-): string {
+export function cleanPointText(input: string): string {
   let text = collapseWhitespace(input);
   text = text.replace(/\*\*/g, '').replace(/`/g, '');
   while (BULLET_PREFIX.test(text)) text = text.replace(BULLET_PREFIX, '');
@@ -51,18 +53,32 @@ export function cleanPointText(
   text = collapseWhitespace(text);
   text = text.replace(/\.$/, '');
 
-  const cap = Math.min(
-    Math.max(maxLength, POINTS_LIMITS.minPointChars),
-    POINTS_LIMITS.maxPointChars
-  );
-  if (text.length > cap) {
-    const slice = text.slice(0, cap);
-    const lastSpace = slice.lastIndexOf(' ');
-    text = collapseWhitespace(lastSpace > cap * 0.6 ? slice.slice(0, lastSpace) : slice);
-    text = text.replace(/[,;:–—-]+$/, '');
-  }
+  return capitalizeFirst(fitToHardCap(text));
+}
 
-  return capitalizeFirst(text);
+const CLAUSE_BREAKS = [', ', '; ', ' — ', ' – ', '. '];
+const DANGLING_TAIL =
+  /\s+(?:a|an|the|and|or|but|to|of|for|from|with|by|in|on|at|as|that|which|while|when|where|into|over|under|via|using|across|after|before|than|per|is|was|were|are)$/i;
+
+function stripDanglingEnd(text: string): string {
+  let out = text.replace(/[\s,;:.\-–—"'“”]+$/, '');
+  while (DANGLING_TAIL.test(out)) out = out.replace(DANGLING_TAIL, '');
+  return out;
+}
+
+function fitToHardCap(text: string): string {
+  const cap = POINTS_LIMITS.maxPointChars;
+  if (text.length <= cap) return text;
+
+  const slice = text.slice(0, cap);
+  let cut = -1;
+  for (const boundary of CLAUSE_BREAKS) {
+    cut = Math.max(cut, slice.lastIndexOf(boundary));
+  }
+  // Only trust a clause boundary in the latter half; otherwise use the last word.
+  if (cut < cap * 0.5) cut = slice.lastIndexOf(' ');
+  const fitted = cut > 0 ? slice.slice(0, cut) : slice;
+  return stripDanglingEnd(fitted);
 }
 
 export function hasWeakOpener(text: string): boolean {

@@ -18,9 +18,9 @@ interface Props {
 }
 
 const LENGTH_OPTIONS = [
-  { value: '160', label: 'Short (160)' },
-  { value: '220', label: 'Standard (220)' },
-  { value: '300', label: 'Long (300)' },
+  { value: '160', label: 'Concise (target 160)' },
+  { value: '220', label: 'Standard (target 220)' },
+  { value: '300', label: 'Detailed (target 300)' },
 ];
 
 export function PointsSettingsBar({ settings, onChange, disabled }: Props) {

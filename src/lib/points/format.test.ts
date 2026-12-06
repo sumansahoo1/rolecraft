@@ -35,15 +35,19 @@ describe('cleanPointText', () => {
     );
   });
 
-  it('caps long text at a word boundary', () => {
-    const text = cleanPointText('Built '.repeat(80), 60);
-    expect(text.length).toBeLessThanOrEqual(60);
-    expect(text.endsWith(' ')).toBe(false);
+  it('never cuts a complete point to a short target length', () => {
+    const point =
+      'Diagnosed a slow MongoDB payment-ticket query with the Atlas profiler and fixed it with a collation-matched compound index, cutting scanned documents from 300k to 8k per check';
+    expect(cleanPointText(point)).toBe(point);
   });
 
-  it('keeps text inside the hard cap even when the requested cap is larger', () => {
-    const text = cleanPointText('a '.repeat(500), 10_000);
+  it('cuts only at a clause boundary when the hard cap is exceeded', () => {
+    const point = `${'Built a resilient payment retry worker, '.repeat(12)}and shipped it`;
+    const text = cleanPointText(point);
     expect(text.length).toBeLessThanOrEqual(320);
+    expect(text.endsWith(' ')).toBe(false);
+    expect(text.endsWith(',')).toBe(false);
+    expect(text).not.toMatch(/\s(?:a|the|and|to|of|from|by)$/i);
   });
 });
 

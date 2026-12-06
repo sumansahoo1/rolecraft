@@ -208,7 +208,6 @@ export function usePointsMaker() {
       const next = buildPointsFromDrafts(drafts, {
         variant: settings.variant,
         allowedNumbers: allowedFor(),
-        maxLength: settings.maxLength,
       });
 
       if (next.length === 0) {
@@ -315,7 +314,6 @@ export function usePointsMaker() {
         const built = buildPointsFromDrafts(drafts, {
           variant: settings.variant,
           allowedNumbers: allowedFor([cleanAnswer]),
-          maxLength: settings.maxLength,
         })[0];
 
         if (!built) throw new Error('The model did not return a usable point.');
@@ -374,7 +372,7 @@ export function usePointsMaker() {
       setPoints((previous) =>
         previous.map((point) => {
           if (point.id !== pointId) return point;
-          const text = cleanPointText(point.text, settings.maxLength);
+          const text = cleanPointText(point.text);
           return {
             ...point,
             text,
@@ -384,7 +382,7 @@ export function usePointsMaker() {
         })
       );
     },
-    [settings.maxLength, allowedFor]
+    [allowedFor]
   );
 
   const deletePoint = useCallback((pointId: string) => {

@@ -54,7 +54,6 @@ describe('buildPointsFromDrafts', () => {
   const options = {
     variant: 'business' as const,
     allowedNumbers: buildAllowedNumbers(['Queries improved from 5s to 200ms']),
-    maxLength: 220,
   };
 
   it('cleans text, grounds numbers, and drops short points', () => {

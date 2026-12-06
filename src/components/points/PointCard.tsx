@@ -82,8 +82,10 @@ export function PointCard({
             </Badge>
           ))}
           <span className="text-muted-foreground ml-auto text-xs">
-            <span className={overLimit ? 'text-destructive' : undefined}>{point.text.length}</span>/
-            {maxLength}
+            <span className={overLimit ? 'text-amber-600 dark:text-amber-500' : undefined}>
+              {point.text.length}
+            </span>
+            /{maxLength} target
           </span>
         </div>
 

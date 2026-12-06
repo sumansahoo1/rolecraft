@@ -40,7 +40,8 @@ STYLE
 - Start every point with a strong past-tense action verb. Never start with "Worked on", "Responsible for", "Helped", "Assisted", "Involved in", or "Participated in".
 - Third person, no "I", "we", or "my".
 - One sentence per point. No period at the end.
-- Aim for 100 to maxLength characters. Never exceed maxLength.
+- Every point must be a complete thought. Never end with a dangling article, preposition, conjunction, or an unclosed quote.
+- maxLength is a target, not a hard cut. Aim for roughly maxLength characters. If a point does not fit, shorten the method clause and keep the outcome and metric. A complete 230-character point beats an incomplete 160-character point.
 - Prefer concrete nouns and verbs. No adjectives like "robust", "seamless", "cutting-edge".
 - Do not use the same opening verb for two points unless no accurate alternative exists.
 - Each point must stand alone: a reader who has not seen the tickets should understand the work and its value.

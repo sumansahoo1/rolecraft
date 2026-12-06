@@ -73,7 +73,7 @@ export function parsePointDrafts(raw: unknown): PointDraft[] {
   for (const item of points) {
     if (!item || typeof item !== 'object') continue;
     const record = item as Record<string, unknown>;
-    const text = asString(record.text, POINTS_LIMITS.maxPointChars);
+    const text = asString(record.text, POINTS_LIMITS.maxPointChars * 4);
     if (!text) continue;
 
     drafts.push({
@@ -94,7 +94,6 @@ export function parsePointDrafts(raw: unknown): PointDraft[] {
 export interface BuildPointsOptions {
   variant: PointsVariant;
   allowedNumbers: Set<string>;
-  maxLength: number;
 }
 
 export function buildPointsFromDrafts(
@@ -104,7 +103,7 @@ export function buildPointsFromDrafts(
   const points: ResumePoint[] = [];
 
   for (const draft of drafts) {
-    const text = cleanPointText(draft.text, options.maxLength);
+    const text = cleanPointText(draft.text);
     if (text.length < POINTS_LIMITS.minPointChars) continue;
 
     const grounding: PointGrounding = groundPointText(text, options.allowedNumbers);
