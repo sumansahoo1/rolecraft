@@ -96,7 +96,7 @@ export function PointsWorkPanel({ pointsMaker }: Props) {
   const [fileLoading, setFileLoading] = useState(false);
   const [fileError, setFileError] = useState<string | null>(null);
   const [showContext, setShowContext] = useState(false);
-  const [showPlain, setShowPlain] = useState(false);
+  const [editing, setEditing] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const generating = status === 'generating';
@@ -166,7 +166,7 @@ export function PointsWorkPanel({ pointsMaker }: Props) {
     reset();
     setFileName(null);
     setFileError(null);
-    setShowPlain(false);
+    setEditing(false);
   };
 
   return (
@@ -176,8 +176,8 @@ export function PointsWorkPanel({ pointsMaker }: Props) {
           <div>
             <h1 className="text-xl font-semibold">Resume Points</h1>
             <p className="text-muted-foreground text-sm">
-              Turn ticket history into resume points that show the work, the value, and the
-              evidence.
+              Turn ticket history into 3 to 5 high-impact resume points. Copy the text, or edit the
+              points to refine them.
             </p>
           </div>
           <div className="flex items-center gap-2">
@@ -399,8 +399,8 @@ export function PointsWorkPanel({ pointsMaker }: Props) {
                   <Copy className="size-4" />
                   Copy all
                 </Button>
-                <Button variant="ghost" size="sm" onClick={() => setShowPlain((value) => !value)}>
-                  {showPlain ? 'Edit points' : 'Plain text'}
+                <Button variant="ghost" size="sm" onClick={() => setEditing((value) => !value)}>
+                  {editing ? 'Done editing' : 'Edit points'}
                 </Button>
               </div>
             </CardHeader>
@@ -409,20 +409,26 @@ export function PointsWorkPanel({ pointsMaker }: Props) {
                 <div className="flex flex-col gap-3" aria-busy="true">
                   <p className="text-muted-foreground flex items-center gap-2 text-sm">
                     <Sparkles className="size-4 animate-pulse" />
-                    Reading tickets and deriving the value behind each one…
+                    Shortlisting the highest-impact work…
                   </p>
-                  <Skeleton className="h-28 w-full" />
-                  <Skeleton className="h-28 w-full" />
-                  <Skeleton className="h-20 w-5/6" />
+                  <Skeleton className="h-16 w-full" />
+                  <Skeleton className="h-16 w-5/6" />
+                  <Skeleton className="h-16 w-11/12" />
                 </div>
-              ) : showPlain ? (
-                <Textarea
-                  readOnly
-                  value={plainText}
-                  rows={Math.min(24, Math.max(6, points.length * 2))}
-                  aria-label="All points as plain text"
-                  className="resize-y font-mono text-sm"
-                />
+              ) : !editing ? (
+                <div className="flex flex-col gap-2">
+                  <Textarea
+                    readOnly
+                    value={plainText}
+                    rows={Math.min(16, Math.max(6, points.length + 2))}
+                    aria-label="All points as plain text"
+                    className="resize-y font-mono text-sm"
+                  />
+                  <p className="text-muted-foreground text-xs">
+                    Copy the text above. Choose Edit points to adjust wording, refine a point, or
+                    answer a gap question.
+                  </p>
+                </div>
               ) : (
                 points.map((point) => (
                   <PointCard
@@ -442,7 +448,7 @@ export function PointsWorkPanel({ pointsMaker }: Props) {
                 ))
               )}
 
-              {!generating && (
+              {!generating && editing && (
                 <p className="text-muted-foreground text-xs">
                   Numbers are checked against your ticket text and context. Numbers flagged in amber
                   were not found in the source. Review every point before using it.
@@ -455,10 +461,10 @@ export function PointsWorkPanel({ pointsMaker }: Props) {
         {points.length === 0 && !generating && (
           <div className="text-muted-foreground flex flex-col items-center gap-2 rounded-xl border border-dashed py-12 text-center">
             <ListChecks className="size-6 opacity-50" />
-            <p className="text-sm">Generated points will appear here.</p>
+            <p className="text-sm">Your strongest 3 to 5 points will appear here.</p>
             <p className="max-w-md text-xs">
-              Paste tickets above, then generate. Every point starts with a strong verb and stays
-              grounded in the ticket text.
+              Paste tickets above, then generate. RoleCraft picks the highest-impact work, not one
+              point per ticket, and keeps every point grounded in the ticket text.
             </p>
           </div>
         )}

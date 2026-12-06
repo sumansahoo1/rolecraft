@@ -88,7 +88,7 @@ export function parsePointDrafts(raw: unknown): PointDraft[] {
     });
   }
 
-  return drafts.slice(0, POINTS_LIMITS.maxPoints);
+  return drafts.slice(0, POINTS_LIMITS.maxPointDrafts);
 }
 
 export interface BuildPointsOptions {

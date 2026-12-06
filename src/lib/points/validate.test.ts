@@ -103,4 +103,21 @@ describe('buildPointsFromDrafts', () => {
     };
     expect(buildPointsFromDrafts([draft, { ...draft }], options)).toHaveLength(1);
   });
+
+  it('keeps only the strongest five points', () => {
+    const drafts = Array.from({ length: 8 }, (_, index) => ({
+      text: `Delivered distinct payment platform improvement number ${index + 1}`,
+      impact: '',
+      metric: null,
+      method: null,
+      theme: null,
+      ticketKeys: [],
+      signal: index < 3 ? ('high' as const) : ('medium' as const),
+      gaps: [],
+    }));
+
+    const points = buildPointsFromDrafts(drafts, options);
+    expect(points).toHaveLength(5);
+    expect(points.slice(0, 3).every((point) => point.signal === 'high')).toBe(true);
+  });
 });

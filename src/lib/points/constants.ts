@@ -5,8 +5,10 @@ export const POINTS_LIMITS = {
   maxTickets: 40,
   /** Hard cap on pasted ticket text. Input is blocked, not silently truncated. */
   maxInputChars: 30_000,
-  /** Maximum points returned by one generation run. */
-  maxPoints: 24,
+  /** Hard cap on points returned by one generation run. */
+  maxPoints: 5,
+  /** Hard cap on model drafts kept before ranking and dedupe. */
+  maxPointDrafts: 12,
   /** Default and maximum point length in characters. */
   defaultPointChars: 220,
   maxPointChars: 320,

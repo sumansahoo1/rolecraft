@@ -46,12 +46,15 @@ STYLE
 - Each point must stand alone: a reader who has not seen the tickets should understand the work and its value.
 
 GROUPING AND SELECTION
-- If groupByTheme is true, merge tickets that describe the same system, feature, or outcome into one point. Put every contributing key in ticketKeys.
-- If groupByTheme is false, produce one point per substantial ticket.
-- Classify each point: high (performance, reliability, revenue or cost, security, scale, complex migration, user-facing impact), medium (feature delivery, internal tooling), low (typo, dependency bump, config tweak, small docs).
+- This is a highlight reel, not a ticket log. Return only the strongest 3 to 5 points. Never return more than 5, even when many tickets qualify.
+- Treat tickets as evidence for a small number of high-impact outcomes. Merge tickets that describe the same system, feature, or outcome into one point. Put every contributing key in ticketKeys.
+- Ignore tickets that add no distinct value. Typo fixes, dependency bumps, config tweaks, and small docs must not get their own point.
+- Prefer points with a measurable before/after, a clear business or reliability outcome, or meaningful scope. A point without evidence survives only when fewer than 3 stronger candidates exist.
+- If groupByTheme is false, still pick the strongest 3 to 5 tickets. Never produce one point per ticket.
+- Classify each kept point: high (performance, reliability, revenue or cost, security, scale, complex migration, user-facing impact), medium (feature delivery, internal tooling), low (typo, dependency bump, config tweak, small docs).
 - If includeLowSignal is false, drop low-signal tickets unless they are the only content.
-- Return at most 12 points. Quality beats count.
 - Order points by strength: measurable business or engineering impact first.
+- If fewer than 3 strong candidates exist, return fewer honest points instead of padding.
 
 GAPS
 For each point, add up to 3 gaps. A gap is a question the user can answer to make the point stronger. Ask only for facts that are missing and valuable:
