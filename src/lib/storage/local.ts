@@ -6,7 +6,7 @@
  * r.jina.ai.
  */
 
-import type { StoredData, Provider } from '@/types';
+import type { PointsDraft, SavedPointSet, StoredData, Provider } from '@/types';
 
 const KEYS = {
   // Legacy generic key (backward compat)
@@ -24,6 +24,8 @@ const KEYS = {
 
   preferences: 'rolecraft_preferences',
   jdReaderFallback: 'rolecraft_jd_reader_fallback',
+  pointsDraft: 'rolecraft_points_draft',
+  pointsLibrary: 'rolecraft_points_library',
 } as const;
 
 const API_KEY_KEYS: Record<Provider, string> = {
@@ -204,6 +206,71 @@ export function getJdReaderFallbackEnabled(): boolean {
 export function setJdReaderFallbackEnabled(enabled: boolean): void {
   if (typeof window === 'undefined') return;
   localStorage.setItem(KEYS.jdReaderFallback, enabled ? 'true' : 'false');
+}
+
+// ─── Resume Points ──────────────────────────────────────────
+
+/**
+ * Draft of the Resume Points Maker. Saved on every change so a reload does not
+ * lose pasted tickets or generated points.
+ */
+export function getPointsDraft(): PointsDraft | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const raw = localStorage.getItem(KEYS.pointsDraft);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<PointsDraft>;
+    if (!parsed || typeof parsed !== 'object') return null;
+    if (typeof parsed.inputText !== 'string') return null;
+    if (!Array.isArray(parsed.points)) return null;
+    if (!parsed.settings || typeof parsed.settings !== 'object') return null;
+    return parsed as PointsDraft;
+  } catch {
+    return null;
+  }
+}
+
+export function setPointsDraft(draft: PointsDraft): void {
+  if (typeof window === 'undefined') return;
+  try {
+    localStorage.setItem(KEYS.pointsDraft, JSON.stringify(draft));
+  } catch {
+    // Quota or private mode: autosave is best-effort.
+  }
+}
+
+export function clearPointsDraft(): void {
+  if (typeof window === 'undefined') return;
+  localStorage.removeItem(KEYS.pointsDraft);
+}
+
+export function getPointsLibrary(): SavedPointSet[] {
+  if (typeof window === 'undefined') return [];
+  try {
+    const raw = localStorage.getItem(KEYS.pointsLibrary);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw) as unknown;
+    if (!Array.isArray(parsed)) return [];
+    return parsed.filter(
+      (item): item is SavedPointSet =>
+        Boolean(item) &&
+        typeof item === 'object' &&
+        typeof (item as SavedPointSet).id === 'string' &&
+        typeof (item as SavedPointSet).name === 'string' &&
+        Array.isArray((item as SavedPointSet).points)
+    );
+  } catch {
+    return [];
+  }
+}
+
+export function setPointsLibrary(sets: SavedPointSet[]): void {
+  if (typeof window === 'undefined') return;
+  try {
+    localStorage.setItem(KEYS.pointsLibrary, JSON.stringify(sets));
+  } catch {
+    // Quota or private mode: saving is best-effort.
+  }
 }
 
 // ─── Bulk ───────────────────────────────────────────────────

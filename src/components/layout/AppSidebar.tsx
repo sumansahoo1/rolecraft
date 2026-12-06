@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Settings, FileText, FolderGit2, Wand2, CircleIcon } from 'lucide-react';
+import { Settings, FileText, FolderGit2, Wand2, CircleIcon, ListChecks } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 
@@ -21,6 +21,11 @@ const navItems = [
     href: '/app/github',
     label: 'GitHub Work',
     icon: FolderGit2,
+  },
+  {
+    href: '/app/points',
+    label: 'Resume Points',
+    icon: ListChecks,
   },
   {
     href: '/app/settings',

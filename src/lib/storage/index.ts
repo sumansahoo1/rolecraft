@@ -17,6 +17,11 @@ export {
   setPreferences,
   getJdReaderFallbackEnabled,
   setJdReaderFallbackEnabled,
+  getPointsDraft,
+  setPointsDraft,
+  clearPointsDraft,
+  getPointsLibrary,
+  setPointsLibrary,
   getAllStoredData,
   clearAll,
 } from './local';
