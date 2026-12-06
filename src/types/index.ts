@@ -260,3 +260,7 @@ export type * from './github';
 // ─── Job Link Import ────────────────────────────────────────
 
 export type * from './jd-link';
+
+// ─── Resume Points Maker ────────────────────────────────────
+
+export type * from './points';

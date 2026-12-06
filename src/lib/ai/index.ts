@@ -15,3 +15,4 @@ export {
   RESUME_CRITIQUE_PROMPT,
   RESUME_SPEC_GENERATION_PROMPT,
 } from './prompts';
+export { RESUME_POINTS_PROMPT, RESUME_POINT_REFINE_PROMPT } from './prompts-points';
