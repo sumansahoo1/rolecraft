@@ -121,7 +121,14 @@ export function PointsWorkPanel({ pointsMaker }: Props) {
       setMode('paste');
     } catch (err) {
       console.error('Failed to read ticket file:', err);
-      setFileError(err instanceof Error ? err.message : 'Could not read this file.');
+      const isPdf = file.name.toLowerCase().endsWith('.pdf');
+      setFileError(
+        isPdf
+          ? 'Could not read this PDF. Scanned PDFs need OCR. Try exporting the tickets as text or DOCX.'
+          : err instanceof Error
+            ? err.message
+            : 'Could not read this file.'
+      );
     } finally {
       setFileLoading(false);
     }
